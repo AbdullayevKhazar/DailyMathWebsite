@@ -1,5 +1,4 @@
 (() => {
-  const root = document.documentElement;
   const t = JSON.parse(document.body.dataset.labels || "{}");
   document.body.removeAttribute("data-page");
   const select = (s, el = document) => el.querySelector(s);
@@ -57,42 +56,7 @@
   all("[data-lang]").forEach((a) => {
     a.onclick = () => save("dm-language", a.dataset.lang);
   });
-  const motion = select("[data-motion]");
-  if (!motion) return;
-  const system = matchMedia("(prefers-reduced-motion: reduce)");
-  function setMotion(still) {
-    root.classList.toggle("still", still);
-    select("span", motion).textContent = still ? t.resume : t.pause;
-    motion.hidden = system.matches;
-  }
-  setMotion(system.matches);
-  system.addEventListener("change", () => setMotion(system.matches));
-  motion.onclick = () => setMotion(!root.classList.contains("still"));
-  if ("IntersectionObserver" in window && !system.matches) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries)
-          if (isIntersecting) {
-            target.classList.remove("waiting");
-            observer.unobserve(target);
-          }
-      },
-      { rootMargin: "60px" },
-    );
-    const belowFold = all(
-      ".demo, .mode-visual, .download .logo, .feature h2, .progress h2, .offline h2",
-    ).filter((el) => el.getBoundingClientRect().top >= innerHeight);
-    for (const el of belowFold) {
-      el.classList.add("reveal", "waiting");
-      observer.observe(el);
-    }
-  }
-  if ("IntersectionObserver" in window) {
-    const visibility = new IntersectionObserver(([entry]) => {
-      entry.target.classList.toggle("offscreen", !entry.isIntersecting);
-    });
-    visibility.observe(select(".stage"));
-  }
+  if (!select(".stage")) return;
   const modeList = all(".mode-list details");
   const art = select(".mode-art");
   modeList.forEach((row, i) => {
@@ -107,23 +71,10 @@
         "#fef2b9",
         "#d7f3ef",
       ][i];
-      art.toggleAttribute("data-flip", i % 2 === 1);
       const text = select("strong", art);
       text.textContent = ["3 ♥", "15s", "30s", "1×", "75s", "∞"][i];
-      pop(text);
     });
   });
-  function pop(el) {
-    if (root.classList.contains("still")) return;
-    el.animate(
-      [
-        { scale: "0.75", opacity: 0.3 },
-        { scale: "1.08", opacity: 1, offset: 0.65 },
-        { scale: "1", opacity: 1 },
-      ],
-      { duration: 230, easing: "cubic-bezier(.22,.7,.25,1)" },
-    );
-  }
   const pick = (max) => Math.floor(Math.random() * max);
   function question(score, previous) {
     for (let i = 0; i < 12; i++) {
@@ -172,13 +123,11 @@
       active = false,
       locked = false,
       timer,
-      countdown,
       transition;
     function stop() {
       active = false;
       clearTimeout(transition);
       clearTimeout(timer);
-      countdown?.cancel();
     }
     function paintLives() {
       lives.forEach(
@@ -222,25 +171,9 @@
       const seconds = Math.ceil(left / 1000);
       time.textContent = String(seconds);
       bar.parentElement.classList.toggle("urgent", seconds <= 4);
-      if (!countdown) bar.style.transform = "scaleX(" + left / roundMs + ")";
+      bar.style.transform = "scaleX(" + left / roundMs + ")";
       // Schedule against the deadline so late callbacks never extend the round.
       timer = setTimeout(tick, Math.ceil(left - (seconds - 1) * 1000));
-    }
-    function syncCountdown() {
-      countdown?.cancel();
-      countdown = undefined;
-      if (!active || !timed) return;
-      const left = deadline - performance.now();
-      if (left > 0 && !root.classList.contains("still")) {
-        countdown = bar.animate(
-          [
-            { transform: "scaleX(" + left / roundMs + ")" },
-            { transform: "scaleX(0)" },
-          ],
-          { duration: left, fill: "forwards" },
-        );
-      }
-      tick();
     }
     function start(initial = false) {
       stop();
@@ -255,7 +188,7 @@
         select("[data-warning]", el).hidden = true;
         select("#game-title", el).textContent = t.challenge;
         deadline = performance.now() + roundMs;
-        syncCountdown();
+        tick();
       } else paintLives();
       show(
         initial
@@ -272,7 +205,6 @@
       if (correct) {
         score++;
         scoreLabel.textContent = String(score);
-        pop(scoreLabel);
       } else if (!timed) {
         remaining--;
         paintLives();
@@ -288,7 +220,6 @@
         "aria-label",
         correct ? t.correct + " +1" : feedback.textContent,
       );
-      pop(feedback);
       transition = setTimeout(
         () => {
           if (remaining === 0 || (timed && performance.now() >= deadline))
@@ -332,9 +263,8 @@
     select("[data-start]", el).onclick = () => start();
     select("[data-close]", el).onclick = () => el.close();
     el.addEventListener("close", stop);
-    system.addEventListener("change", syncCountdown);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncCountdown();
+      if (!document.hidden && active) tick();
     });
   }
   all("[data-game]").forEach(game);
