@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="az" data-languages="en az tr ru" data-base="/DailyMathWebsite" data-route="privacy/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Məxfilik siyasəti · DailyMath</title>
+<meta name="description" content="DailyMath tətbiqinin tərtibatçısı Khazar Abdullayev. Mobil oyun oflayn işləyir. Bu səhifə cihazda, saytda və dəstək üçün yazdıqda məlumatların necə istifadə olunduğunu izah edir.">
+<meta name="theme-color" content="#fbfbf7">
+<link rel="canonical" href="https://abdullayevkhazar.github.io/DailyMathWebsite/az/privacy/">
+<link rel="alternate" hreflang="en" href="https://abdullayevkhazar.github.io/DailyMathWebsite/privacy/">
+<link rel="alternate" hreflang="az" href="https://abdullayevkhazar.github.io/DailyMathWebsite/az/privacy/">
+<link rel="alternate" hreflang="tr" href="https://abdullayevkhazar.github.io/DailyMathWebsite/tr/privacy/">
+<link rel="alternate" hreflang="ru" href="https://abdullayevkhazar.github.io/DailyMathWebsite/ru/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://abdullayevkhazar.github.io/DailyMathWebsite/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DailyMath">
+<meta property="og:locale" content="az_AZ">
+<meta property="og:title" content="Məxfilik siyasəti · DailyMath">
+<meta property="og:description" content="DailyMath tətbiqinin tərtibatçısı Khazar Abdullayev. Mobil oyun oflayn işləyir. Bu səhifə cihazda, saytda və dəstək üçün yazdıqda məlumatların necə istifadə olunduğunu izah edir.">
+<meta property="og:url" content="https://abdullayevkhazar.github.io/DailyMathWebsite/az/privacy/">
+<meta property="og:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DailyMath · 12 + 7 = ?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Məxfilik siyasəti · DailyMath">
+<meta name="twitter:description" content="DailyMath tətbiqinin tərtibatçısı Khazar Abdullayev. Mobil oyun oflayn işləyir. Bu səhifə cihazda, saytda və dəstək üçün yazdıqda məlumatların necə istifadə olunduğunu izah edir.">
+<meta name="twitter:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<link rel="icon" type="image/png" href="/DailyMathWebsite/dailymath.png">
+<link rel="apple-touch-icon" href="/DailyMathWebsite/dailymath.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/DailyMathWebsite/assets/dm.woff2">
+<link rel="stylesheet" href="/DailyMathWebsite/site.css">
+<script>(() => {
+  const url = new URL(location.href);
+  const available = document.documentElement.dataset.languages.split(" ");
+  const current = document.documentElement.lang;
+  const hash = url.hash.slice(1);
+  const requested = [url.searchParams.get("lang"), hash].find((lang) =>
+    available.includes(lang),
+  );
+  let saved;
+  try {
+    saved = localStorage.getItem("dm-language");
+  } catch {}
+  const lang =
+    requested ||
+    (current === "en" && available.includes(saved) ? saved : current);
+  if (requested || current !== "en") {
+    try {
+      localStorage.setItem("dm-language", lang);
+    } catch {}
+  }
+  if (requested || lang !== current) {
+    const page = document.documentElement.dataset.route;
+    url.pathname =
+      document.documentElement.dataset.base +
+      (lang === "en" ? "" : "/" + lang) +
+      "/" +
+      page;
+    url.searchParams.delete("lang");
+    if (available.includes(hash)) url.hash = "";
+    location.replace(url.href);
+  }
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Məxfilik siyasəti · DailyMath","url":"https://abdullayevkhazar.github.io/DailyMathWebsite/az/privacy/","description":"DailyMath tətbiqinin tərtibatçısı Khazar Abdullayev. Mobil oyun oflayn işləyir. Bu səhifə cihazda, saytda və dəstək üçün yazdıqda məlumatların necə istifadə olunduğunu izah edir.","inLanguage":"az","author":{"@type":"Person","name":"Khazar Abdullayev"}}</script>
+<script defer src="/DailyMathWebsite/site.js"></script>
+</head>
+<body data-labels="{}">
+ <a href="#main" class="skip">Məzmuna keç</a>
+ <header><div class="wrap top">
+  <a class="brand" href="/DailyMathWebsite/az/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a>
+  <nav class="nav" id="links"><a href="/DailyMathWebsite/az/#modes">Oyun rejimləri</a><a href="/DailyMathWebsite/az/#learning">Necə işləyir</a><a href="/DailyMathWebsite/az/#faq">Suallar</a><a href="/DailyMathWebsite/az/support/">Dəstək</a><a class="download-link" href="/DailyMathWebsite/az/#download">Tətbiqi əldə et</a></nav>
+  <div class="tools">
+   <details class="languages"><summary aria-label="Dil · Azərbaycanca"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z"/></svg>AZ<svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div><a lang="en" data-lang="en" href="/DailyMathWebsite/privacy/" >English</a><a lang="az" data-lang="az" href="/DailyMathWebsite/az/privacy/" aria-current="true">Azərbaycanca<svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></a><a lang="tr" data-lang="tr" href="/DailyMathWebsite/tr/privacy/" >Türkçe</a><a lang="ru" data-lang="ru" href="/DailyMathWebsite/ru/privacy/" >Русский</a></div>
+   </details>
+   <a class="pill app" href="/DailyMathWebsite/az/#download"><svg class="icon i-apple" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1c0 2.5-1.9 4.7-4.5 4.8C12.3 3.5 14.5 1.2 17 1ZM20.6 8c-3.9 2.4-3 7.3.7 8.6-1.2 3.4-3.4 6.3-5.4 6.3-1.3 0-2.2-1-3.9-1-1.6 0-2.5 1-3.8 1C5.2 23 2 16.9 2 12.4c0-4.1 2.6-6.4 5.8-6.4 1.8 0 3.1 1.1 4.3 1.1 1.2 0 2.9-1.2 4.8-1.2 1.4 0 2.9.7 3.7 2.1Z"/></svg>Tətbiqi əldə et</a>
+   <button class="menu" aria-label="Menyu" aria-controls="links" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+ </div></header><main id="main" tabindex="-1"><article id="az" lang="az"><div class="wrap article"><a class="back textlink" href="/DailyMathWebsite/az/"><svg class="icon i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Ana səhifəyə qayıt</a>
+<h1>Məxfilik siyasəti</h1>
+      <p class="lead">DailyMath tətbiqinin tərtibatçısı Khazar Abdullayev. Mobil oyun oflayn işləyir. Bu səhifə cihazda, saytda və dəstək üçün yazdıqda məlumatların necə istifadə olunduğunu izah edir.</p>
+      <section><h2>Mobil tətbiq</h2><p>DailyMath ayarları, istəyə bağlı ad və avatarı, dili, yaş qrupunu və səviyyəni cihazdakı SQLite bazasında saxlayır. Cavablar, səhvlər, cavab müddəti, ipucları, qiymətləndirmələr, təlim planları, məşq seriyaları, nişanlar və rekordlar da burada saxlanılır. Oyun məşqi cihazda bu məlumatlara uyğunlaşdırır və onları tərtibatçıya göndərmir.</p></section>
+      <section><h2>İcazələr və paylaşma</h2><p>Xatırlatmaları aktiv etdikdə tətbiq bildiriş icazəsi istəyir və bildirişləri cihazda planlaşdırır. Onları ayarlardan söndürə bilərsiniz. Paylaşma əmri xal mətnini sistemin paylaşma pəncərəsində açır. Yalnız etibar etdiyiniz şəxslər və xidmətlərlə paylaşın. Həmin xidmətlərin qaydaları tətbiq olunur. Hesab, mikrofon, kamera, kontaktlar və məkan məlumatı tələb olunmur.</p></section>
+      <section><h2>Analitika və ehtiyat nüsxələr</h2><p>Tətbiqdə reklam, analitika və kənar xəta hesabatı xidməti yoxdur. Platforma yükləmələri, ehtiyat nüsxələri və diaqnostikanı ayarlarınıza uyğun ayrıca emal edə bilər. Ehtiyat nüsxədə oyun məlumatları ola bilər.</p></section>
+      <section><h2>Bu sayt</h2><p>Brauzer dil seçimini və oyun rekordlarını sayt məlumatlarını silənədək yerli yaddaşda saxlayır. Sayt reklam və analitika kukiləri yaratmır. Şriftlər saytdan yüklənir. Hostinq xidməti saytı təqdim etmək və qorumaq üçün IP ünvanını, sorğu vaxtını, səhifəni və brauzer məlumatını emal edə bilər.</p></section>
+      <section><h2>Uşaqlar və ailələr</h2><p>Uşaqlar həqiqi ad, doğum tarixi, e-poçt və əlaqə məlumatı vermədən oynaya bilər. Yaş qrupu könüllüdür və yalnız cihazda çətinlik səviyyəsini seçmək üçün istifadə olunur. Valideynlər və qəyyumlar bildirişləri idarə edə və oyun məlumatlarını silə bilər. Dəstəyə yazmağı və xal paylaşmağı böyüklərə həvalə edin. Uşağın şəxsi məlumat göndərdiyini düşünürsünüzsə, silinməsi üçün bizə yazın.</p></section>
+      <section><h2>Saxlama və silmə</h2><p>Yerli qeydlər sıfırlanana və ya silinənədək qalır. Nəticələri siləndə profil, ayarlar və bəzi diaqnostik qeydlər qala bilər. Tətbiq, ehtiyat nüsxə və brauzer məlumatlarının silinməsi üçün <a href="/DailyMathWebsite/az/account-deletion/">Yerli məlumatlar</a> bölməsinə baxın.</p></section>
+      <section><h2>Əlaqə və müraciətlər</h2><p><a href="mailto:khazarabdullayev.dev@gmail.com">khazarabdullayev.dev@gmail.com</a> ünvanına yazdıqda e-poçt ünvanınız, məktub və əlavələr müraciətə baxılması üçün tərtibatçıya və poçt xidmətinə ötürülür. Həssas məlumat göndərməyin. Yazışmalara giriş, düzəliş və silinmə barədə həmin ünvana müraciət edin. Cihazınızdakı oyun qeydlərinə çıxışımız yoxdur.</p></section>
+    </div></article></main><footer><div class="wrap"><div class="foot-top"><a class="brand" href="/DailyMathWebsite/az/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a><nav><a href="/DailyMathWebsite/az/support/">Dəstək</a><a href="/DailyMathWebsite/az/privacy/">Məxfilik</a><a href="/DailyMathWebsite/az/terms/">Şərtlər</a><a href="/DailyMathWebsite/az/account-deletion/">Yerli məlumatlar</a></nav></div>
+ <div class="foot-base"><span>Tərtibatçı · Khazar Abdullayev</span><a href="mailto:khazarabdullayev.dev@gmail.com">khazarabdullayev.dev@gmail.com</a>
+ </div></div></footer></body></html>

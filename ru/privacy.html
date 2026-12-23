@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru" data-languages="en az tr ru" data-base="/DailyMathWebsite" data-route="privacy/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Политика конфиденциальности · DailyMath</title>
+<meta name="description" content="Разработчик DailyMath — Khazar Abdullayev. Мобильная игра работает без интернета. Здесь описано, что происходит с данными на устройстве, на сайте и при обращении в поддержку.">
+<meta name="theme-color" content="#fbfbf7">
+<link rel="canonical" href="https://abdullayevkhazar.github.io/DailyMathWebsite/ru/privacy/">
+<link rel="alternate" hreflang="en" href="https://abdullayevkhazar.github.io/DailyMathWebsite/privacy/">
+<link rel="alternate" hreflang="az" href="https://abdullayevkhazar.github.io/DailyMathWebsite/az/privacy/">
+<link rel="alternate" hreflang="tr" href="https://abdullayevkhazar.github.io/DailyMathWebsite/tr/privacy/">
+<link rel="alternate" hreflang="ru" href="https://abdullayevkhazar.github.io/DailyMathWebsite/ru/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://abdullayevkhazar.github.io/DailyMathWebsite/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DailyMath">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Политика конфиденциальности · DailyMath">
+<meta property="og:description" content="Разработчик DailyMath — Khazar Abdullayev. Мобильная игра работает без интернета. Здесь описано, что происходит с данными на устройстве, на сайте и при обращении в поддержку.">
+<meta property="og:url" content="https://abdullayevkhazar.github.io/DailyMathWebsite/ru/privacy/">
+<meta property="og:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DailyMath · 12 + 7 = ?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Политика конфиденциальности · DailyMath">
+<meta name="twitter:description" content="Разработчик DailyMath — Khazar Abdullayev. Мобильная игра работает без интернета. Здесь описано, что происходит с данными на устройстве, на сайте и при обращении в поддержку.">
+<meta name="twitter:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<link rel="icon" type="image/png" href="/DailyMathWebsite/dailymath.png">
+<link rel="apple-touch-icon" href="/DailyMathWebsite/dailymath.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/DailyMathWebsite/assets/dm.woff2">
+<link rel="stylesheet" href="/DailyMathWebsite/site.css">
+<script>(() => {
+  const url = new URL(location.href);
+  const available = document.documentElement.dataset.languages.split(" ");
+  const current = document.documentElement.lang;
+  const hash = url.hash.slice(1);
+  const requested = [url.searchParams.get("lang"), hash].find((lang) =>
+    available.includes(lang),
+  );
+  let saved;
+  try {
+    saved = localStorage.getItem("dm-language");
+  } catch {}
+  const lang =
+    requested ||
+    (current === "en" && available.includes(saved) ? saved : current);
+  if (requested || current !== "en") {
+    try {
+      localStorage.setItem("dm-language", lang);
+    } catch {}
+  }
+  if (requested || lang !== current) {
+    const page = document.documentElement.dataset.route;
+    url.pathname =
+      document.documentElement.dataset.base +
+      (lang === "en" ? "" : "/" + lang) +
+      "/" +
+      page;
+    url.searchParams.delete("lang");
+    if (available.includes(hash)) url.hash = "";
+    location.replace(url.href);
+  }
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Политика конфиденциальности · DailyMath","url":"https://abdullayevkhazar.github.io/DailyMathWebsite/ru/privacy/","description":"Разработчик DailyMath — Khazar Abdullayev. Мобильная игра работает без интернета. Здесь описано, что происходит с данными на устройстве, на сайте и при обращении в поддержку.","inLanguage":"ru","author":{"@type":"Person","name":"Khazar Abdullayev"}}</script>
+<script defer src="/DailyMathWebsite/site.js"></script>
+</head>
+<body data-labels="{}">
+ <a href="#main" class="skip">К содержанию</a>
+ <header><div class="wrap top">
+  <a class="brand" href="/DailyMathWebsite/ru/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a>
+  <nav class="nav" id="links"><a href="/DailyMathWebsite/ru/#modes">Режимы</a><a href="/DailyMathWebsite/ru/#learning">Как это работает</a><a href="/DailyMathWebsite/ru/#faq">Вопросы</a><a href="/DailyMathWebsite/ru/support/">Поддержка</a><a class="download-link" href="/DailyMathWebsite/ru/#download">Скачать</a></nav>
+  <div class="tools">
+   <details class="languages"><summary aria-label="Язык · Русский"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z"/></svg>RU<svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div><a lang="en" data-lang="en" href="/DailyMathWebsite/privacy/" >English</a><a lang="az" data-lang="az" href="/DailyMathWebsite/az/privacy/" >Azərbaycanca</a><a lang="tr" data-lang="tr" href="/DailyMathWebsite/tr/privacy/" >Türkçe</a><a lang="ru" data-lang="ru" href="/DailyMathWebsite/ru/privacy/" aria-current="true">Русский<svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></a></div>
+   </details>
+   <a class="pill app" href="/DailyMathWebsite/ru/#download"><svg class="icon i-apple" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1c0 2.5-1.9 4.7-4.5 4.8C12.3 3.5 14.5 1.2 17 1ZM20.6 8c-3.9 2.4-3 7.3.7 8.6-1.2 3.4-3.4 6.3-5.4 6.3-1.3 0-2.2-1-3.9-1-1.6 0-2.5 1-3.8 1C5.2 23 2 16.9 2 12.4c0-4.1 2.6-6.4 5.8-6.4 1.8 0 3.1 1.1 4.3 1.1 1.2 0 2.9-1.2 4.8-1.2 1.4 0 2.9.7 3.7 2.1Z"/></svg>Скачать</a>
+   <button class="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+ </div></header><main id="main" tabindex="-1"><article id="ru" lang="ru"><div class="wrap article"><a class="back textlink" href="/DailyMathWebsite/ru/"><svg class="icon i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>На главную</a>
+<h1>Политика конфиденциальности</h1>
+      <p class="lead">Разработчик DailyMath — Khazar Abdullayev. Мобильная игра работает без интернета. Здесь описано, что происходит с данными на устройстве, на сайте и при обращении в поддержку.</p>
+      <section><h2>В приложении</h2><p>DailyMath хранит настройки, необязательные имя и аватар, язык, возрастную группу и уровень в базе SQLite на устройстве. Там же хранятся ответы, ошибки, время решения, подсказки, диагностика, планы, серии, награды и рекорды. Игра использует их на устройстве для подбора заданий и не отправляет разработчику.</p></section>
+      <section><h2>Разрешения и отправка</h2><p>При включении напоминаний игра запрашивает разрешение на уведомления и планирует их на устройстве. Их можно выключить в настройках. Кнопка отправки открывает системное меню с текстом результата. Выбирайте доверенные сервисы и получателей. Действуют правила выбранного сервиса. Аккаунт, микрофон, камера, контакты и геолокация не нужны.</p></section>
+      <section><h2>Аналитика и копии</h2><p>В приложении нет рекламы, аналитики и сторонних служб отчётов о сбоях. Платформа может отдельно обрабатывать загрузки, резервные копии и диагностику согласно вашим настройкам. Копии могут содержать данные игры.</p></section>
+      <section><h2>На сайте</h2><p>Браузер хранит выбор языка и рекорды в локальном хранилище до очистки данных сайта. Сайт не устанавливает рекламные и аналитические файлы cookie и использует локальные шрифты. Хостинг может обрабатывать IP-адрес, запрошенную страницу, время и сведения о браузере для работы и защиты сайта.</p></section>
+      <section><h2>Дети и родители</h2><p>Для игры не нужны настоящее имя, дата рождения, почта и контакты. Возрастная группа указывается по желанию для выбора сложности на устройстве. Родители могут отключить напоминания и удалить данные. Переписку с поддержкой и отправку результатов лучше поручить взрослым. Если ребёнок отправил личные сведения, напишите для их удаления.</p></section>
+      <section><h2>Хранение и удаление</h2><p>Данные остаются до сброса или удаления. Сброс сохраняет профиль и настройки, а также может оставить диагностику. Инструкции для приложения, копий и сайта доступны в разделе <a href="/DailyMathWebsite/ru/account-deletion/">Данные</a>.</p></section>
+      <section><h2>Связь</h2><p>При обращении на <a href="mailto:khazarabdullayev.dev@gmail.com">khazarabdullayev.dev@gmail.com</a> разработчик и почтовая служба получают адрес, текст и вложения для ответа. Не отправляйте конфиденциальные сведения. По этому адресу можно запросить доступ к переписке, исправление или удаление. У нас нет доступа к игре на вашем устройстве.</p></section>
+    </div></article></main><footer><div class="wrap"><div class="foot-top"><a class="brand" href="/DailyMathWebsite/ru/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a><nav><a href="/DailyMathWebsite/ru/support/">Поддержка</a><a href="/DailyMathWebsite/ru/privacy/">Конфиденциальность</a><a href="/DailyMathWebsite/ru/terms/">Условия</a><a href="/DailyMathWebsite/ru/account-deletion/">Данные</a></nav></div>
+ <div class="foot-base"><span>Разработчик · Khazar Abdullayev</span><a href="mailto:khazarabdullayev.dev@gmail.com">khazarabdullayev.dev@gmail.com</a>
+ </div></div></footer></body></html>

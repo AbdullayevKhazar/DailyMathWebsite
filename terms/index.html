@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-languages="en az tr ru" data-base="/DailyMathWebsite" data-route="terms/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of use · DailyMath</title>
+<meta name="description" content="DailyMath is a free mental math game and practice website from Khazar Abdullayev. These terms describe how to use both.">
+<meta name="theme-color" content="#fbfbf7">
+<link rel="canonical" href="https://abdullayevkhazar.github.io/DailyMathWebsite/terms/">
+<link rel="alternate" hreflang="en" href="https://abdullayevkhazar.github.io/DailyMathWebsite/terms/">
+<link rel="alternate" hreflang="az" href="https://abdullayevkhazar.github.io/DailyMathWebsite/az/terms/">
+<link rel="alternate" hreflang="tr" href="https://abdullayevkhazar.github.io/DailyMathWebsite/tr/terms/">
+<link rel="alternate" hreflang="ru" href="https://abdullayevkhazar.github.io/DailyMathWebsite/ru/terms/">
+<link rel="alternate" hreflang="x-default" href="https://abdullayevkhazar.github.io/DailyMathWebsite/terms/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DailyMath">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Terms of use · DailyMath">
+<meta property="og:description" content="DailyMath is a free mental math game and practice website from Khazar Abdullayev. These terms describe how to use both.">
+<meta property="og:url" content="https://abdullayevkhazar.github.io/DailyMathWebsite/terms/">
+<meta property="og:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DailyMath · 12 + 7 = ?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms of use · DailyMath">
+<meta name="twitter:description" content="DailyMath is a free mental math game and practice website from Khazar Abdullayev. These terms describe how to use both.">
+<meta name="twitter:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<link rel="icon" type="image/png" href="/DailyMathWebsite/dailymath.png">
+<link rel="apple-touch-icon" href="/DailyMathWebsite/dailymath.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/DailyMathWebsite/assets/dm.woff2">
+<link rel="stylesheet" href="/DailyMathWebsite/site.css">
+<script>(() => {
+  const url = new URL(location.href);
+  const available = document.documentElement.dataset.languages.split(" ");
+  const current = document.documentElement.lang;
+  const hash = url.hash.slice(1);
+  const requested = [url.searchParams.get("lang"), hash].find((lang) =>
+    available.includes(lang),
+  );
+  let saved;
+  try {
+    saved = localStorage.getItem("dm-language");
+  } catch {}
+  const lang =
+    requested ||
+    (current === "en" && available.includes(saved) ? saved : current);
+  if (requested || current !== "en") {
+    try {
+      localStorage.setItem("dm-language", lang);
+    } catch {}
+  }
+  if (requested || lang !== current) {
+    const page = document.documentElement.dataset.route;
+    url.pathname =
+      document.documentElement.dataset.base +
+      (lang === "en" ? "" : "/" + lang) +
+      "/" +
+      page;
+    url.searchParams.delete("lang");
+    if (available.includes(hash)) url.hash = "";
+    location.replace(url.href);
+  }
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Terms of use · DailyMath","url":"https://abdullayevkhazar.github.io/DailyMathWebsite/terms/","description":"DailyMath is a free mental math game and practice website from Khazar Abdullayev. These terms describe how to use both.","inLanguage":"en","author":{"@type":"Person","name":"Khazar Abdullayev"}}</script>
+<script defer src="/DailyMathWebsite/site.js"></script>
+</head>
+<body data-labels="{}">
+ <a href="#main" class="skip">Skip to content</a>
+ <header><div class="wrap top">
+  <a class="brand" href="/DailyMathWebsite/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a>
+  <nav class="nav" id="links"><a href="/DailyMathWebsite/#modes">Game modes</a><a href="/DailyMathWebsite/#learning">How it works</a><a href="/DailyMathWebsite/#faq">FAQ</a><a href="/DailyMathWebsite/support/">Support</a><a class="download-link" href="/DailyMathWebsite/#download">Get the app</a></nav>
+  <div class="tools">
+   <details class="languages"><summary aria-label="Language · English"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z"/></svg>EN<svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div><a lang="en" data-lang="en" href="/DailyMathWebsite/terms/" aria-current="true">English<svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></a><a lang="az" data-lang="az" href="/DailyMathWebsite/az/terms/" >Azərbaycanca</a><a lang="tr" data-lang="tr" href="/DailyMathWebsite/tr/terms/" >Türkçe</a><a lang="ru" data-lang="ru" href="/DailyMathWebsite/ru/terms/" >Русский</a></div>
+   </details>
+   <a class="pill app" href="/DailyMathWebsite/#download"><svg class="icon i-apple" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1c0 2.5-1.9 4.7-4.5 4.8C12.3 3.5 14.5 1.2 17 1ZM20.6 8c-3.9 2.4-3 7.3.7 8.6-1.2 3.4-3.4 6.3-5.4 6.3-1.3 0-2.2-1-3.9-1-1.6 0-2.5 1-3.8 1C5.2 23 2 16.9 2 12.4c0-4.1 2.6-6.4 5.8-6.4 1.8 0 3.1 1.1 4.3 1.1 1.2 0 2.9-1.2 4.8-1.2 1.4 0 2.9.7 3.7 2.1Z"/></svg>Get the app</a>
+   <button class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+ </div></header><main id="main" tabindex="-1"><article id="en" lang="en"><div class="wrap article"><a class="back textlink" href="/DailyMathWebsite/"><svg class="icon i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Back to home</a>
+<h1>Terms of use</h1>
+      <p class="lead">DailyMath is a free mental math game and practice website from Khazar Abdullayev. These terms describe how to use both.</p>
+      <section><h2>Playing DailyMath</h2><p>Use the game for personal practice at home, in class or on the go. All game modes, hints and solutions are free. The browser challenge is a short sample with its own local record.</p></section>
+      <section><h2>Learning and scores</h2><p>DailyMath is for practice and entertainment. Scores and suggested difficulty are personal feedback. They do not certify ability or replace a teacher’s assessment. If an exercise looks wrong, report it with the question and answer choices.</p></section>
+      <section><h2>Using the site responsibly</h2><p>Please respect the artwork, software and content. Do not interfere with other people’s access or distribute a copy of DailyMath as your own. If you are a child, ask an adult before sending email or sharing a result.</p></section>
+      <section><h2>Saved progress</h2><p>Deleting the app or clearing browser data can erase local results. We cannot restore records from a server. See the <a href="/DailyMathWebsite/privacy/">Privacy</a> page for storage and sharing details.</p></section>
+      <section><h2>Availability and contact</h2><p>The app is coming soon to the App Store. Platform terms apply when you install it. Features may change as the game improves. For questions, email <a href="mailto:khazarabdullayev.dev@gmail.com">khazarabdullayev.dev@gmail.com</a>.</p></section>
+    </div></article></main><footer><div class="wrap"><div class="foot-top"><a class="brand" href="/DailyMathWebsite/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a><nav><a href="/DailyMathWebsite/support/">Support</a><a href="/DailyMathWebsite/privacy/">Privacy</a><a href="/DailyMathWebsite/terms/">Terms</a><a href="/DailyMathWebsite/account-deletion/">Local data</a></nav></div>
+ <div class="foot-base"><span>Made by · Khazar Abdullayev</span><a href="mailto:khazarabdullayev.dev@gmail.com">khazarabdullayev.dev@gmail.com</a>
+ </div></div></footer></body></html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="az" data-languages="en az tr ru" data-base="/DailyMathWebsite" data-route="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DailyMath — Pulsuz oflayn şifahi hesab oyunu</title>
+<meta name="description" content="Gündə bir neçə dəqiqə məşq et, daha sürətli hesabla. İstər vaxta qarşı oyna, istərsə də tələsmədən düşün. İnternetsiz də oynaya bilərsən.">
+<meta name="theme-color" content="#fbfbf7">
+<link rel="canonical" href="https://abdullayevkhazar.github.io/DailyMathWebsite/az/">
+<link rel="alternate" hreflang="en" href="https://abdullayevkhazar.github.io/DailyMathWebsite/">
+<link rel="alternate" hreflang="az" href="https://abdullayevkhazar.github.io/DailyMathWebsite/az/">
+<link rel="alternate" hreflang="tr" href="https://abdullayevkhazar.github.io/DailyMathWebsite/tr/">
+<link rel="alternate" hreflang="ru" href="https://abdullayevkhazar.github.io/DailyMathWebsite/ru/">
+<link rel="alternate" hreflang="x-default" href="https://abdullayevkhazar.github.io/DailyMathWebsite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DailyMath">
+<meta property="og:locale" content="az_AZ">
+<meta property="og:title" content="DailyMath — Pulsuz oflayn şifahi hesab oyunu">
+<meta property="og:description" content="Gündə bir neçə dəqiqə məşq et, daha sürətli hesabla. İstər vaxta qarşı oyna, istərsə də tələsmədən düşün. İnternetsiz də oynaya bilərsən.">
+<meta property="og:url" content="https://abdullayevkhazar.github.io/DailyMathWebsite/az/">
+<meta property="og:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DailyMath · 12 + 7 = ?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DailyMath — Pulsuz oflayn şifahi hesab oyunu">
+<meta name="twitter:description" content="Gündə bir neçə dəqiqə məşq et, daha sürətli hesabla. İstər vaxta qarşı oyna, istərsə də tələsmədən düşün. İnternetsiz də oynaya bilərsən.">
+<meta name="twitter:image" content="https://abdullayevkhazar.github.io/DailyMathWebsite/assets/social.png">
+<link rel="icon" type="image/png" href="/DailyMathWebsite/dailymath.png">
+<link rel="apple-touch-icon" href="/DailyMathWebsite/dailymath.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/DailyMathWebsite/assets/dm.woff2">
+<link rel="stylesheet" href="/DailyMathWebsite/site.css">
+<script>(() => {
+  const url = new URL(location.href);
+  const available = document.documentElement.dataset.languages.split(" ");
+  const current = document.documentElement.lang;
+  const hash = url.hash.slice(1);
+  const requested = [url.searchParams.get("lang"), hash].find((lang) =>
+    available.includes(lang),
+  );
+  let saved;
+  try {
+    saved = localStorage.getItem("dm-language");
+  } catch {}
+  const lang =
+    requested ||
+    (current === "en" && available.includes(saved) ? saved : current);
+  if (requested || current !== "en") {
+    try {
+      localStorage.setItem("dm-language", lang);
+    } catch {}
+  }
+  if (requested || lang !== current) {
+    const page = document.documentElement.dataset.route;
+    url.pathname =
+      document.documentElement.dataset.base +
+      (lang === "en" ? "" : "/" + lang) +
+      "/" +
+      page;
+    url.searchParams.delete("lang");
+    if (available.includes(hash)) url.hash = "";
+    location.replace(url.href);
+  }
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DailyMath","url":"https://abdullayevkhazar.github.io/DailyMathWebsite/az/","description":"Gündə bir neçə dəqiqə məşq et, daha sürətli hesabla. İstər vaxta qarşı oyna, istərsə də tələsmədən düşün. İnternetsiz də oynaya bilərsən.","inLanguage":"az","author":{"@type":"Person","name":"Khazar Abdullayev"},"about":{"@type":"MobileApplication","name":"DailyMath","operatingSystem":"iOS, iPadOS","applicationCategory":"GameApplication","isAccessibleForFree":true,"image":"https://abdullayevkhazar.github.io/DailyMathWebsite/dailymath.png","author":{"@type":"Person","name":"Khazar Abdullayev"}}}</script>
+<script defer src="/DailyMathWebsite/site.js"></script>
+</head>
+<body data-labels="{&quot;resume&quot;:&quot;Hərəkəti davam etdir&quot;,&quot;pause&quot;:&quot;Hərəkəti dayandır&quot;,&quot;score&quot;:&quot;Xal&quot;,&quot;best&quot;:&quot;Rekord&quot;,&quot;answer&quot;:&quot;Cavab&quot;,&quot;correct&quot;:&quot;Düzdür&quot;,&quot;timeUp&quot;:&quot;Vaxt bitdi!&quot;,&quot;challenge&quot;:&quot;15 saniyəlik sınaq&quot;}">
+ <a href="#main" class="skip">Məzmuna keç</a>
+ <header><div class="wrap top">
+  <a class="brand" href="/DailyMathWebsite/az/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a>
+  <nav class="nav" id="links"><a href="#modes">Oyun rejimləri</a><a href="#learning">Necə işləyir</a><a href="#faq">Suallar</a><a href="/DailyMathWebsite/az/support/">Dəstək</a><a class="download-link" href="#download">Tətbiqi əldə et</a></nav>
+  <div class="tools">
+   <details class="languages"><summary aria-label="Dil · Azərbaycanca"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z"/></svg>AZ<svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div><a lang="en" data-lang="en" href="/DailyMathWebsite/" >English</a><a lang="az" data-lang="az" href="/DailyMathWebsite/az/" aria-current="true">Azərbaycanca<svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></a><a lang="tr" data-lang="tr" href="/DailyMathWebsite/tr/" >Türkçe</a><a lang="ru" data-lang="ru" href="/DailyMathWebsite/ru/" >Русский</a></div>
+   </details>
+   <a class="pill app" href="#download"><svg class="icon i-apple" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1c0 2.5-1.9 4.7-4.5 4.8C12.3 3.5 14.5 1.2 17 1ZM20.6 8c-3.9 2.4-3 7.3.7 8.6-1.2 3.4-3.4 6.3-5.4 6.3-1.3 0-2.2-1-3.9-1-1.6 0-2.5 1-3.8 1C5.2 23 2 16.9 2 12.4c0-4.1 2.6-6.4 5.8-6.4 1.8 0 3.1 1.1 4.3 1.1 1.2 0 2.9-1.2 4.8-1.2 1.4 0 2.9.7 3.7 2.1Z"/></svg>Tətbiqi əldə et</a>
+   <button class="menu" aria-label="Menyu" aria-controls="links" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+ </div></header><main id="main" tabindex="-1"><article id="az" lang="az">
+<section class="hero wrap" id="overview">
+        <div class="intro">
+          <h1>Riyaziyyat<br><span>oyuna çevrilir.<svg aria-hidden="true" class="stroke" viewBox="0 0 390 33" preserveAspectRatio="none"><path d="M4 23Q139 -3 384 14Q392 16 383 21Q201 10 9 32Q0 33 4 23Z"/></svg></span></h1>
+          <p>Gündə bir neçə dəqiqə məşq et, daha sürətli hesabla. İstər vaxta qarşı oyna, istərsə də tələsmədən düşün. İnternetsiz də oynaya bilərsən.</p>
+          <div class="actions">
+            <button class="pill lime" data-play><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 4.7q0-2.9 2.6-1.5l12.1 7.3q2.4 1.5 0 3l-12.1 7.3q-2.6 1.4-2.6-1.5Z"/></svg>15 saniyə oyna</button>
+            <a class="textlink" href="#modes">Rejimlər<svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+        <div class="stage">
+   <div class="grid-paper"></div>
+   <div class="orbit" aria-hidden="true">
+    <svg viewBox="0 0 600 600"><path d="M108 495C-30 476 1 334 212 231S601 160 589 275C581 354 453 410 410 418" fill="none" stroke-width="1.6" stroke="currentColor" stroke-dasharray="6 7"/></svg>
+   </div>
+   <img src="/DailyMathWebsite/assets/plus.webp" alt="" class="shape s1" width="300" height="302"><img src="/DailyMathWebsite/assets/divide.webp" alt="" class="shape s2" width="300" height="318"><img src="/DailyMathWebsite/assets/times.webp" alt="" class="shape s3" width="300" height="292"><img src="/DailyMathWebsite/assets/minus.webp" alt="" class="shape s4" width="300" height="187">
+   <div class="glints" aria-hidden="true"><svg class="spark" aria-hidden="true" viewBox="0 0 44 44"><path fill="currentColor" d="M22 0C25 16 28 19 44 22 28 25 25 28 22 44 19 28 16 25 0 22 16 19 19 16 22 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 44 44"><path fill="currentColor" d="M22 0C25 16 28 19 44 22 28 25 25 28 22 44 19 28 16 25 0 22 16 19 19 16 22 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 44 44"><path fill="currentColor" d="M22 0C25 16 28 19 44 22 28 25 25 28 22 44 19 28 16 25 0 22 16 19 19 16 22 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 44 44"><path fill="currentColor" d="M22 0C25 16 28 19 44 22 28 25 25 28 22 44 19 28 16 25 0 22 16 19 19 16 22 0Z"/></svg></div>
+   <div class="phone" data-game="classic" role="group" aria-label="Klassik">
+    <div class="glass">
+     <div class="status" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 58 12" fill="currentColor"><path d="M0 11V8h3v3zm4 0V6h3v5zm4 0V4h3v7zm4 0V1h3v10zm7-7q7-6 14 0l-1.4 1.5q-5.6-4.5-11.2 0zm2.6 2.7q4.4-4 8.8 0L29 8q-3-2.2-6 0zm2.6 2.4q1.8-2 3.6 0L26 11z"/><rect x="37" y="2" width="18" height="9" rx="2" fill="none" stroke="currentColor"/><rect x="38.5" y="3.5" width="15" height="6" rx="1"/><rect x="56" y="4.5" width="1" height="4" rx=".5"/></svg></div>
+     <div class="phone-title"><button data-reset aria-label="Yenidən başla"><svg class="icon i-replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg></button>Klassik</div>
+     <div class="game-body">
+      <div class="hud"><span><svg class="icon i-bolt" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 1.8 3.5 14H11l-1 8.2L20.5 10H13z"/></svg> Xal <b data-score>0</b></span><span role="img" data-lives><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.6 12.1C-2 5.2 7 0 12 6.3 17 0 26 5.2 20.4 12.1Z"/></svg><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.6 12.1C-2 5.2 7 0 12 6.3 17 0 26 5.2 20.4 12.1Z"/></svg><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.6 12.1C-2 5.2 7 0 12 6.3 17 0 26 5.2 20.4 12.1Z"/></svg></span></div>
+      <div class="problem"><div data-question aria-live="polite">12 + 7 = ?</div><span data-feedback role="status"></span></div>
+ <div class="answers"><button type="button">17</button><button type="button">19</button><button type="button">21</button><button type="button">18</button></div>
+     </div>
+     <div class="result" hidden role="status" aria-atomic="true"><strong data-total></strong><div data-best></div><button class="pill lime" data-replay><svg class="icon i-replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg>Yenidən oyna</button></div>
+    </div>
+   </div>
+   <div class="try" aria-hidden="true">Sına!<svg viewBox="0 0 95 66"><path d="M4 6Q2 46 46 48Q67 49 86 32m-24 0 26-3-9 25"/></svg></div>
+ </div>
+      </section>
+      <div class="benefits"><div class="wrap"><span><svg class="icon i-gift" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7c-7 0-8-5-4-5 2 0 4 5 4 5 0 0 2-5 4-5 4 0 3 5-4 5Z"/></svg>Pulsuzdur</span><span><svg class="icon i-offline" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20M2 8q1-1 2.5-1.6M9 5q7-1 13 3M5 12q1.5-1.2 4-1.8M14 10q3 .4 5 2M8 16q4-3 8 0M12 20h.01"/></svg>Oflayn işləyir</span><span><svg class="icon i-ban" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM5 5l14 14"/></svg>Reklamsızdır</span><span><svg class="icon i-user" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 1 1 0 9ZM3 21a8 6 0 0 1 12-5m2 0 5 5m-5 0 5-5"/></svg>Hesab tələb etmir</span></div></div>
+      <section class="wrap modes section" id="modes">
+        <h2>Öz sürətini seç.</h2>
+        <div class="mode-layout">
+          <div class="mode-visual" aria-hidden="true"><div class="mode-art"><img src="/DailyMathWebsite/assets/times.webp" alt="" class="shape " width="300" height="292"><img src="/DailyMathWebsite/assets/plus.webp" alt="" class="shape " width="300" height="302"><img src="/DailyMathWebsite/assets/divide.webp" alt="" class="shape " width="300" height="318"><img src="/DailyMathWebsite/assets/minus.webp" alt="" class="shape " width="300" height="187"><svg class="spark" aria-hidden="true" viewBox="0 0 44 44"><path fill="currentColor" d="M22 0C25 16 28 19 44 22 28 25 25 28 22 44 19 28 16 25 0 22 16 19 19 16 22 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 44 44"><path fill="currentColor" d="M22 0C25 16 28 19 44 22 28 25 25 28 22 44 19 28 16 25 0 22 16 19 19 16 22 0Z"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 44 44"><path fill="currentColor" d="M22 0C25 16 28 19 44 22 28 25 25 28 22 44 19 28 16 25 0 22 16 19 19 16 22 0Z"/></svg><strong>3 ♥</strong></div></div>
+          <div class="mode-list">
+            <details name="modes" open><summary><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.6 12.1C-2 5.2 7 0 12 6.3 17 0 26 5.2 20.4 12.1Z"/></svg>Klassik</summary><p>Üç can, dörd cavab və vaxt məhdudiyyəti yoxdur. Ardıcıl düzgün cavablarla kombo qazan. Xalın artdıqca suallar çətinləşir.</p></details>
+            <details name="modes"><summary><svg class="icon i-clock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 13l3-4M9 1h6"/></svg>Cəld</summary><p>15 saniyədə neçə suala düzgün cavab verə bilərsən? Qısa fasilədə özünü sına.</p><button class="pill lime" data-play><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 4.7q0-2.9 2.6-1.5l12.1 7.3q2.4 1.5 0 3l-12.1 7.3q-2.6 1.4-2.6-1.5Z"/></svg>15 saniyə oyna</button></details>
+            <details name="modes"><summary><svg class="icon i-bolt" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 1.8 3.5 14H11l-1 8.2L20.5 10H13z"/></svg>Sürət</summary><p>30 saniyə ərzində öz ritmini tap. Xalın artdıqca suallar çətinləşir.</p></details>
+            <details name="modes"><summary><svg class="icon i-flame" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2c.6 9-9 8-5 15-3-1-3-5-3-5-4 14 20 13 14-2-.2 4-3 5-3 5 2-6-3-13-3-13Z"/></svg>Dözümlülük</summary><p>Tələsmə. İlk səhvə qədər oynaya bilərsən.</p></details>
+            <details name="modes"><summary><svg class="icon i-star" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.5 7 .9-5.1 5 1.3 7-6.2-3.5-6.2 3.5 1.3-7-5.1-5 7-.9Z"/></svg>Çox çətin sınaq</summary><p>75 saniyədə 15 sual. Kəsrlər, nisbətlər və cəbr üzrə istədiyin qədər cəhd et.</p></details>
+            <details name="modes"><summary><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Məşq</summary><p>Mövzu seç və ya günün məşqinə başla. Çətinlik çəkəndə ipucu al, sonda həll addımlarını nəzərdən keçir.</p></details>
+          </div>
+        </div>
+      </section>
+      <section class="feature section" id="learning">
+        <div class="wrap duo">
+          <div><h2>Səninlə inkişaf edən suallar.</h2><p>Sadə misallardan başla və ya faizlərə və gündəlik məsələlərə keç. Klassik rejimdə növbəti sual cavablarının dəqiqliyinə və sürətinə uyğun seçilir. Çətinlik çəkdiyin mövzular bir müddət sonra günün məşqində yenidən qarşına çıxır.</p></div>
+          <div class="lesson demo"><span><svg class="icon i-bolt" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 1.8 3.5 14H11l-1 8.2L20.5 10H13z"/></svg>Sadə üsul</span><b>19 × 4</b><span class="math-step">(20 × 4) − 4</span><strong>= 76 <svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></strong></div>
+        </div>
+      </section>
+      <section class="wrap duo section progress">
+        <div class="score-demo demo"><span>Nümunə</span><div class="streak"><svg class="icon i-flame" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2c.6 9-9 8-5 15-3-1-3-5-3-5-4 14 20 13 14-2-.2 4-3 5-3 5 2-6-3-13-3-13Z"/></svg><strong>7 gün</strong></div><span>Məşq seriyası</span><div class="week"><i><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i><i><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i><i><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i><i><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i><i><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i><i><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i><i><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></i></div><div class="report">Dəqiqlik<b>92%</b></div><div class="report">Şəxsi rekord<b>24</b></div></div>
+        <div><h2>İrəliləyişini gör.</h2><p>Xalını əvvəlki raundla müqayisə et. Mövzular üzrə dəqiqliyini izlə, hər gün məşq et və nişanlar qazan.</p></div>
+      </section>
+      <section class="offline section">
+        <div class="wrap"><svg class="icon i-offline" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20M2 8q1-1 2.5-1.6M9 5q7-1 13 3M5 12q1.5-1.2 4-1.8M14 10q3 .4 5 2M8 16q4-3 8 0M12 20h.01"/></svg><h2>İnternetsiz də yanındadır.</h2><p>Qatarda, təyyarədə və ya evdə oyna. Cavabların və nəticələrin öz cihazında qalır. Qeydiyyat və reklam yoxdur.</p><a class="textlink" href="/DailyMathWebsite/az/privacy/">Məxfilik siyasətini oxu<svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+      </section>
+      <section class="wrap faq section" id="faq"><div><h2>Tez-tez verilən suallar</h2><a class="textlink" href="/DailyMathWebsite/az/support/">Dəstək səhifəsi<svg class="icon i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="accordion"><details><summary>DailyMath həqiqətən pulsuzdur?</summary><p>Bəli. Bütün rejimlər, mövzular, ipucları və həllər pulsuzdur. Reklam, abunə və tətbiqdaxili alış yoxdur.</p></details><details><summary>Kim oynaya bilər?</summary><p>Uşaqlar sadə misallardan başlaya bilər. Yeniyetmələr və böyüklər kəsrlər, faizlər və gündəlik məsələlərlə məşq edə bilər. Profilində səviyyəni və istəsən, yaş qrupunu seç.</p></details><details><summary>Wi-Fi olmadan oynamaq olar?</summary><p>Bəli. Quraşdırıldıqdan sonra tətbiq sualları oflayn hazırlayır və nəticələri cihazda saxlayır. Saytı yükləmək üçün internet lazımdır.</p></details><details><summary>Nəticələrim harada saxlanılır?</summary><p>Tətbiqdəki nəticələr cihazında qalır. Saytdakı 15 saniyəlik oyunun rekordu bu brauzerdə ayrıca saxlanılır.</p></details><details><summary>Hansı dillər mövcuddur?</summary><p>Tətbiq Azərbaycan, ingilis və rus dillərindədir. Saytda türk dili də mövcuddur.</p></details></div></section>
+      <section id="download" class="download"><div class="wrap">
+        <img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt=""><h2>DailyMath həmişə yanında.</h2>
+        <p>Tezliklə iPhone və iPad-də. Bütün rejimlər pulsuzdur.</p><span class="store"><svg class="icon i-apple" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1c0 2.5-1.9 4.7-4.5 4.8C12.3 3.5 14.5 1.2 17 1ZM20.6 8c-3.9 2.4-3 7.3.7 8.6-1.2 3.4-3.4 6.3-5.4 6.3-1.3 0-2.2-1-3.9-1-1.6 0-2.5 1-3.8 1C5.2 23 2 16.9 2 12.4c0-4.1 2.6-6.4 5.8-6.4 1.8 0 3.1 1.1 4.3 1.1 1.2 0 2.9-1.2 4.8-1.2 1.4 0 2.9.7 3.7 2.1Z"/></svg><span>Tezliklə<b>App Store</b></span></span>
+      </div></section>
+    </article></main><footer><div class="wrap"><div class="foot-top"><a class="brand" href="/DailyMathWebsite/az/"><img class="logo" src="/DailyMathWebsite/dailymath.png" width="44" height="44" alt="">DailyMath</a><nav><a href="/DailyMathWebsite/az/support/">Dəstək</a><a href="/DailyMathWebsite/az/privacy/">Məxfilik</a><a href="/DailyMathWebsite/az/terms/">Şərtlər</a><a href="/DailyMathWebsite/az/account-deletion/">Yerli məlumatlar</a></nav></div>
+ <div class="foot-base"><span>Tərtibatçı · Khazar Abdullayev</span><a href="mailto:khazarabdullayev.dev@gmail.com">khazarabdullayev.dev@gmail.com</a>
+ <button data-motion><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14"/></svg><span>Hərəkəti dayandır</span></button></div></div></footer><dialog aria-labelledby="game-title" data-game="quick">
+  <div class="game-head"><h2 id="game-title">15 saniyəlik sınaq</h2><button data-close aria-label="Bağla"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <div class="ready"><p>Düzgün cavabı seç. 15 saniyə ərzində mümkün qədər çox misal həll et.</p><div data-record></div><button class="pill lime" data-start><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 4.7q0-2.9 2.6-1.5l12.1 7.3q2.4 1.5 0 3l-12.1 7.3q-2.6 1.4-2.6-1.5Z"/></svg>Oyuna başla</button></div>
+  <div class="game-body" hidden>
+    <div class="hud"><span><svg class="icon i-bolt" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 1.8 3.5 14H11l-1 8.2L20.5 10H13z"/></svg> Xal <b data-score>0</b></span><span role="timer" aria-label="Qalan vaxt"><svg class="icon i-clock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 13l3-4M9 1h6"/></svg> <b data-time>15</b>s</span></div>
+    <div class="rail"><div></div></div><div class="problem"><div data-question aria-live="polite">12 + 7 = ?</div><span data-feedback role="status"></span></div>
+ <div class="answers"><button type="button">17</button><button type="button">19</button><button type="button">21</button><button type="button">18</button></div>
+  </div>
+  <div class="result" hidden role="status" aria-atomic="true"><strong data-total></strong><div data-best></div><button class="pill lime" data-replay><svg class="icon i-replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg>Yenidən oyna</button></div><small data-warning hidden>Bu brauzerdə rekordu saxlamaq mümkün deyil.</small>
+ </dialog></body></html>
