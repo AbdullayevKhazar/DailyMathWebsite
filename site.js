@@ -79,26 +79,20 @@
       },
       { rootMargin: "60px" },
     );
-    for (const el of all(
+    const belowFold = all(
       ".demo, .mode-visual, .download .logo, .feature h2, .progress h2, .offline h2",
-    )) {
-      if (el.getBoundingClientRect().top < innerHeight) continue;
+    ).filter((el) => el.getBoundingClientRect().top >= innerHeight);
+    for (const el of belowFold) {
       el.classList.add("reveal", "waiting");
       observer.observe(el);
     }
   }
-  const stage = select(".stage");
-  let scrolling = false;
-  function parallax() {
-    if (scrolling || root.classList.contains("still")) return;
-    scrolling = true;
-    requestAnimationFrame(() => {
-      const y = Math.min(850, scrollY);
-      stage.style.setProperty("--drift", y * 0.065 + "px");
-      scrolling = false;
+  if ("IntersectionObserver" in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      entry.target.classList.toggle("offscreen", !entry.isIntersecting);
     });
+    visibility.observe(select(".stage"));
   }
-  window.addEventListener("scroll", parallax, { passive: true });
   const modeList = all(".mode-list details");
   const art = select(".mode-art");
   modeList.forEach((row, i) => {
@@ -120,9 +114,15 @@
     });
   });
   function pop(el) {
-    el.classList.remove("pop");
-    void el.offsetWidth;
-    el.classList.add("pop");
+    if (root.classList.contains("still")) return;
+    el.animate(
+      [
+        { scale: "0.75", opacity: 0.3 },
+        { scale: "1.08", opacity: 1, offset: 0.65 },
+        { scale: "1", opacity: 1 },
+      ],
+      { duration: 230, easing: "cubic-bezier(.22,.7,.25,1)" },
+    );
   }
   const pick = (max) => Math.floor(Math.random() * max);
   function question(score, previous) {
@@ -171,12 +171,14 @@
       task,
       active = false,
       locked = false,
-      frame,
+      timer,
+      countdown,
       transition;
     function stop() {
       active = false;
       clearTimeout(transition);
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      countdown?.cancel();
     }
     function paintLives() {
       lives.forEach(
@@ -212,14 +214,33 @@
       select("[data-best]", el).textContent = t.best + " · " + record;
       replay.focus({ preventScroll: true });
     }
+    const roundMs = 15000;
     function tick() {
-      const left = Math.max(0, deadline - performance.now());
-      const seconds = String(Math.ceil(left / 1000));
-      if (time.textContent !== seconds) time.textContent = seconds;
-      bar.style.transform = "scaleX(" + left / 15000 + ")";
-      bar.parentElement.classList.toggle("urgent", left <= 4000);
-      if (left === 0) finish();
-      else frame = requestAnimationFrame(tick);
+      clearTimeout(timer);
+      const left = deadline - performance.now();
+      if (left <= 0) return finish();
+      const seconds = Math.ceil(left / 1000);
+      time.textContent = String(seconds);
+      bar.parentElement.classList.toggle("urgent", seconds <= 4);
+      if (!countdown) bar.style.transform = "scaleX(" + left / roundMs + ")";
+      // Schedule against the deadline so late callbacks never extend the round.
+      timer = setTimeout(tick, Math.ceil(left - (seconds - 1) * 1000));
+    }
+    function syncCountdown() {
+      countdown?.cancel();
+      countdown = undefined;
+      if (!active || !timed) return;
+      const left = deadline - performance.now();
+      if (left > 0 && !root.classList.contains("still")) {
+        countdown = bar.animate(
+          [
+            { transform: "scaleX(" + left / roundMs + ")" },
+            { transform: "scaleX(0)" },
+          ],
+          { duration: left, fill: "forwards" },
+        );
+      }
+      tick();
     }
     function start(initial = false) {
       stop();
@@ -233,8 +254,8 @@
         ready.hidden = true;
         select("[data-warning]", el).hidden = true;
         select("#game-title", el).textContent = t.challenge;
-        deadline = performance.now() + 15000;
-        tick();
+        deadline = performance.now() + roundMs;
+        syncCountdown();
       } else paintLives();
       show(
         initial
@@ -311,8 +332,9 @@
     select("[data-start]", el).onclick = () => start();
     select("[data-close]", el).onclick = () => el.close();
     el.addEventListener("close", stop);
+    system.addEventListener("change", syncCountdown);
     document.addEventListener("visibilitychange", () => {
-      if (active && performance.now() >= deadline) finish();
+      if (!document.hidden) syncCountdown();
     });
   }
   all("[data-game]").forEach(game);

@@ -152,8 +152,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgb(251 251 247 / 0.92);
-  backdrop-filter: blur(20px);
+  background: var(--bg);
   border-bottom: 1px solid rgb(22 23 25/0.08);
 }
 .top,
@@ -443,42 +442,47 @@ h1 {
   z-index: 3;
   animation: float 5.7s ease-in-out infinite alternate;
   animation-delay: var(--delay, 0s);
-  translate: 0 var(--drift, 0px);
+  filter: none;
+  transform: rotate(var(--tilt));
+}
+.stage.offscreen .shape,
+body:has(dialog[open]) .stage .shape {
+  animation-play-state: paused;
 }
 .s1 {
   width: 24%;
   left: 4%;
   top: 12%;
   --delay: -3s;
-  rotate: -5deg;
+  --tilt: -5deg;
 }
 .s2 {
   width: 18%;
   right: 0;
   top: 15%;
   --delay: -5s;
-  rotate: 6deg;
+  --tilt: 6deg;
 }
 .s3 {
   width: 24%;
   right: 1%;
   bottom: 12%;
   --delay: -1.4s;
-  rotate: 6deg;
+  --tilt: 6deg;
 }
 .s4 {
   width: 16%;
   left: 9%;
   bottom: 32%;
   --delay: -4s;
-  rotate: -6deg;
+  --tilt: -6deg;
 }
 @keyframes float {
   0% {
-    transform: translateY(-5%) rotate(-4deg);
+    transform: rotate(var(--tilt)) translateY(-5%) rotate(-4deg);
   }
   100% {
-    transform: translateY(6%) rotate(5deg);
+    transform: rotate(var(--tilt)) translateY(6%) rotate(5deg);
   }
 }
 .spark {
@@ -837,7 +841,6 @@ h1 {
   letter-spacing: -0.08em;
   transform: rotate(-8deg);
   z-index: 1;
-  animation: pop 0.4s var(--ease);
 }
 .mode-art .shape {
   width: 35%;
@@ -1252,8 +1255,7 @@ dialog[open] {
   animation: rise 0.27s var(--ease);
 }
 dialog::backdrop {
-  background: #14141cb8;
-  backdrop-filter: blur(8px);
+  background: #14141cd1;
 }
 .game-head {
   gap: 10px;
@@ -1324,9 +1326,6 @@ dialog .ready p {
   65% {
     scale: 1.08;
   }
-}
-.pop {
-  animation: pop 0.26s var(--ease);
 }
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
